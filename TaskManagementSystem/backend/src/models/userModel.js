@@ -2,12 +2,12 @@ import { DataTypes } from 'sequelize';
 import sequelize from '../config/db.js'; 
 
 const User = sequelize.define('User', {
-    id: {
+    id:{
         type: DataTypes.INTEGER,
         autoIncrement: true,
         primaryKey: true,
     },
-    name: {
+    name:{
         type: DataTypes.STRING,
         allowNull: false,
     },
@@ -16,7 +16,7 @@ const User = sequelize.define('User', {
         allowNull: false,
         unique: true,
     },
-    password: {
+    password:{
         type: DataTypes.STRING,
         allowNull: false,
     },
@@ -25,7 +25,7 @@ const User = sequelize.define('User', {
         defaultValue: 'user',
         allowNull: false,
     },
-    project_id: {
+    project_id:{
         type: DataTypes.INTEGER,
         allowNull: true,
     }
