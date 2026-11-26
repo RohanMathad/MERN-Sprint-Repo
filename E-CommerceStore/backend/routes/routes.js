@@ -26,5 +26,5 @@ router.delete('/products/:id',verifyToken,isAdmin, deleteProduct)
 router.post('/orders', verifyToken, placeOrder)
 router.get('/orders', verifyToken,getOrders)
 router.get('/orders/:id', verifyToken, getOrderById)
-
+    
 export default router

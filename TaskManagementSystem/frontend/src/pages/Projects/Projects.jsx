@@ -144,9 +144,9 @@ const Projects = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [isBillingModalOpen, setIsBillingModalOpen] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false); 
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [billingData, setBillingData] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
   const [newProject, setNewProject] = useState({ name: '', billing_budget: '' });
@@ -176,7 +176,7 @@ const Projects = () => {
   const handleRowClick = async (project) => {
     setIsBillingModalOpen(true);
     setModalLoading(true);
-    
+
     try {
       const response = await api.get(`/projects/${project.id}/billing`);
       setBillingData(response.data.data);
@@ -196,7 +196,7 @@ const Projects = () => {
       await api.post('/projects', newProject);
       setIsCreateModalOpen(false);
       setNewProject({ name: '', billing_budget: '' });
-      
+
       const response = await api.get('/projects');
       setProjects(response.data.data);
     } catch (err) {
@@ -207,19 +207,19 @@ const Projects = () => {
   return (
     <ProjectsContainer>
       <PageHeader>
-    <h1>Projects & Billing Directory</h1>
-    {user?.role === 'super_admin' && (
-      <Button onClick={() => setIsCreateModalOpen(true)}>+ New Project</Button>
-    )}
-  </PageHeader>
-      
+        <h1>Projects & Billing Directory</h1>
+        {user?.role === 'super_admin' && (
+          <Button onClick={() => setIsCreateModalOpen(true)}>+ New Project</Button>
+        )}
+      </PageHeader>
+
       {/* ANALYTICAL REPORT MODAL */}
       <Modal isOpen={isBillingModalOpen} onClose={() => setIsBillingModalOpen(false)}>
         <ModalHeader>
           <h3>Project Report</h3>
           <CloseButton onClick={() => setIsBillingModalOpen(false)}>&times;</CloseButton>
         </ModalHeader>
-        
+
         {modalLoading ? (
           <p style={{ color: 'var(--text)' }}>Compiling report...</p>
         ) : billingData ? (
@@ -269,33 +269,33 @@ const Projects = () => {
       </Modal>
 
       {/* CREATE PROJECT MODAL (Super Admin Only) */}
-  <Modal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
-    <ModalHeader>
-      <h3>Create New Project</h3>
-      <CloseButton onClick={() => setIsCreateModalOpen(false)}>&times;</CloseButton>
-    </ModalHeader>
-    <form onSubmit={handleCreateProject}>
-      <FormGroup>
-        <Label>Project Name</Label>
-        <Input 
-          type="text" 
-          required 
-          value={newProject.name} 
-          onChange={(e) => setNewProject({...newProject, name: e.target.value})} 
-        />
-      </FormGroup>
-      <FormGroup>
-        <Label>Billing Budget ($)</Label>
-        <Input 
-          type="number" 
-          required 
-          value={newProject.billing_budget} 
-          onChange={(e) => setNewProject({...newProject, billing_budget: e.target.value})} 
-        />
-      </FormGroup>
-      <Button type="submit" style={{ width: '100%', marginTop: '10px' }}>Create Project</Button>
-    </form>
-  </Modal>
+      <Modal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
+        <ModalHeader>
+          <h3>Create New Project</h3>
+          <CloseButton onClick={() => setIsCreateModalOpen(false)}>&times;</CloseButton>
+        </ModalHeader>
+        <form onSubmit={handleCreateProject}>
+          <FormGroup>
+            <Label>Project Name</Label>
+            <Input
+              type="text"
+              required
+              value={newProject.name}
+              onChange={(e) => setNewProject({ ...newProject, name: e.target.value })}
+            />
+          </FormGroup>
+          <FormGroup>
+            <Label>Billing Budget ($)</Label>
+            <Input
+              type="number"
+              required
+              value={newProject.billing_budget}
+              onChange={(e) => setNewProject({ ...newProject, billing_budget: e.target.value })}
+            />
+          </FormGroup>
+          <Button type="submit" style={{ width: '100%', marginTop: '10px' }}>Create Project</Button>
+        </form>
+      </Modal>
 
       {/* DATA TABLE */}
       {loading ? (
