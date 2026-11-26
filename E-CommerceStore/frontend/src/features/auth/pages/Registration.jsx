@@ -196,7 +196,7 @@ export const Register = () => {
                     </InputGroup>
 
                     <SubmitBtn type="submit" disabled={loading}>
-                        {loading ? 'Creating account...' : 'Register'}
+                        {loading? 'Creating account...' : 'Register'}
                     </SubmitBtn>
                 </Form>
 

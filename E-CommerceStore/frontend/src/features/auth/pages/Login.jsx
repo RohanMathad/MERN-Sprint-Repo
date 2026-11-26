@@ -192,7 +192,7 @@ export const Login = () => {
         </Form>
 
         <SwitchText>
-          Don't have an account?? <Link to="/register">Register here..</Link>
+          dont have an account?? <Link to="/register">Register here..</Link>
         </SwitchText>
       </FormWrapper>
     </AuthLayout>

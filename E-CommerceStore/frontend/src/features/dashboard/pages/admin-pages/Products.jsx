@@ -169,7 +169,7 @@ const Products= () => {
         const res =await axios.get('http://localhost:5000/api/products')
         setProducts(res.data.products);
       } catch (err) {
-        console.log('fetchProducts error =======> ', err)
+        console.log('fetchProducts error => ', err)
         setError(`failed to load products!!`)
       } finally {
         setLoading(false)
@@ -234,7 +234,7 @@ const Products= () => {
 
       setShowFormModal(false);
     } catch (err) {
-      console.log('handleSave error =======> ', err)
+      console.log('handleSave error=> ', err)
       setError(err.response?.data?.message || `failed to save product!!`)
     }
   }
@@ -285,9 +285,7 @@ const Products= () => {
     <>
       <Header>
         <h1>Products</h1>
-        <AddBtn type="button" onClick={openAddModal}>
-          + Add Product
-        </AddBtn>
+        <AddBtn type="button" onClick={openAddModal}>+ Add Product</AddBtn>
       </Header>
 
       <ProductsSection>
@@ -366,8 +364,7 @@ const Products= () => {
 
       <Modal
         isOpen={deletingProduct !== null}
-        onClose={() => setDeletingProduct(null)}
-      >
+        onClose={() => setDeletingProduct(null)}>
         <ModalTitle>Delete Product</ModalTitle>
         <ModalText>
           Are you sure you want to delete <strong>{deletingProduct?.name}</strong>?

@@ -17,8 +17,8 @@ export const updateProduct= async (req,res) => {
         await product.update({
             name :name ?? product.name,
             description : description ?? product.description,
-            price: price ?? product.price,
-            stock :stock ?? product.stock,
+            price: price?? product.price,
+            stock :stock?? product.stock,
             imageUrl : imageUrl ?? product.imageUrl
         })
 

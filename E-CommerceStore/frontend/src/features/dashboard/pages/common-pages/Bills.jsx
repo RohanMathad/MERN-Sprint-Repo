@@ -17,10 +17,10 @@ const BillsSection =styled.div`
 const EmptyBox =styled.div`
   padding: 3rem;
   text-align:center;
-  background-color: ${({ theme }) => theme.surface};
-  border : 1px solid${({ theme }) => theme.border};
+  background-color: ${({ theme })=> theme.surface};
+  border : 1px solid${({ theme })=> theme.border};
   border-radius:8px;
-  color:${({ theme }) =>theme.textMuted};
+  color:${({ theme })=>theme.textMuted};
 `
 
 const ErrorText = styled.p`

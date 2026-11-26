@@ -11,9 +11,9 @@ const Overlay= styled.div`
 `
 
 const Box =styled.div`
-  background : ${({theme}) => theme.surface};
-  color: ${({theme}) => theme.text};
-  border: 1px solid ${({theme}) => theme.border};
+  background : ${({theme})=> theme.surface};
+  color: ${({theme})=> theme.text};
+  border: 1px solid ${({theme})=> theme.border};
   border-radius :8px;
   padding: 1.5rem;
   width:90%;
@@ -25,7 +25,7 @@ export const Modal= ({isOpen,onClose, children}) => {
 
   return (
     <Overlay onClick={onClose}>
-      <Box onClick={(e) => e.stopPropagation()}>
+      <Box onClick={(e)=> e.stopPropagation()}>
         {children}
       </Box>
     </Overlay>
