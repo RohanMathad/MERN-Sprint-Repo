@@ -6,7 +6,7 @@ const StyledTable =styled.table`
   background-color : ${({theme}) => theme.surface};
   border: 1px solid ${({theme}) => theme.border};
   border-radius :8px;
-  overflow : hidden
+  overflow : hidden;
 
   th,
   td {
