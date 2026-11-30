@@ -1,14 +1,13 @@
 MERN - Sprint
 
-29th Oct - Day 1 - Js and Web basics
+Js basics : covered fundamentals of Js 
 
-30th Oct - Day 2 - Implemented date-time normalization utility function suggested by Abhishek + Completed Day 2 task - Node.js basics with the deliveriables + Started Day 3 task
+user-management system : Implemented date-time normalization utility function suggested by Abhishek + Completed Day 2 task - Node.js basics with the deliveriables 
 
-31st Oct & 1st Nov - Express based curd app implemented and completed.
+Task Management system : Express based curd app with react frontend implemented and completed.
 
-2nd Nov - Express backend integration
+E-Commerce Store : An Express backend with React frontend and sequelize db implemented and completed independently.
+Implemented docker running on local machine
 
-3rd Nov - KT with Abhishek
 
-4th Nov - Express Sequelize integration
 
