@@ -7,7 +7,7 @@ RUN npm ci
 
 COPY . .
 
-ARG VITE_API_URL=http://localhost:5000/api
+ARG VITE_API_URL=http://172.198.74.114:5000/api
 ENV VITE_API_URL=$VITE_API_URL
 
 RUN npm run build

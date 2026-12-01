@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from 'axios'
 import styled from "styled-components"
+import api from "../../../../api/axiosInstance"
 
 const Header = styled.div`
     padding: 1.5rem 1.5rem 1rem 1.5rem;
@@ -188,7 +189,7 @@ const Shop = () => {
         const fetchProducts = async () => {
             setLoading(true);
             try {
-                const res = await axios.get(`http://localhost:5000/api/products?search=${debouncedSearch}`)
+                const res = await api.get(`/products?search=${debouncedSearch}`)
                 setProducts(res.data.products || []);
             } catch (err) {
                 console.log('fetchProducts error =======> ', err)

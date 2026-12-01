@@ -4,6 +4,7 @@ import axios from "axios"
 import styled from 'styled-components'
 import { AuthLayout } from "../../../components/layout/AuthLayout"
 import { useAuth } from "../../../context/AuthContext.jsx"
+import api from "../../../api/axiosInstance.js"
 
 const FormWrapper = styled.div`
   width:100%;
@@ -128,7 +129,7 @@ export const Login = () => {
 
     try {
       
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await api.post('/auth/login', {
         email,
         password: password
       });

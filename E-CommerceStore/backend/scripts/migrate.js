@@ -17,7 +17,7 @@ async function runMigrations(){
         await umzug.up();
         // for running multiple m,igrations.. 
         // umzug.up({migrations : ['migration1.js', 'migration2.js']});
-        //similarly fr await.down()...
+        //similarly fr await umzug.down()...
         
         process.exit(0);
 

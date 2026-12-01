@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import { useAuth } from '../../../../context/AuthContext'
 import { Table } from '../../../../components/common/Table'
 import { Modal } from '../../../../components/common/Modal'
+import api from '../../../../api/axiosInstance'
 
 const Header = styled.div`
   padding:1.5rem 1.5rem 1rem 1.5rem;
@@ -89,7 +90,7 @@ const Bills = () => {
     const fetchBills = async ()=> {
       setLoading(true);
       try{
-        const res = await axios.get('http://localhost:5000/api/orders', {
+        const res = await api.get('/orders',  {
             headers: { Authorization: `Bearer ${token}` }
         })
         const data = res.data.orders ||[];
@@ -107,7 +108,7 @@ const Bills = () => {
 
   const handleRowClick = async (row) => {
     try {
-      const res= await axios.get(`http://localhost:5000/api/orders/${row.id}`, {
+      const res= await api.get(`/orders/${row.id}`,{
         headers:{ Authorization: `Bearer ${token}`   },
       })
       // res : { order: {...}, items: [...] }

@@ -4,6 +4,7 @@ import styled from "styled-components"
 import { useAuth } from '../../../../context/AuthContext'
 import { Table } from '../../../../components/common/Table'
 import { Modal } from '../../../../components/common/Modal'
+import api from "../../../../api/axiosInstance"
 
 const Header= styled.div`
   padding: 1.5rem 1.5rem 1rem 1.5rem;
@@ -166,7 +167,7 @@ const Products= () => {
     const fetchProducts= async () => {
       setLoading(true);
       try {
-        const res =await axios.get('http://localhost:5000/api/products')
+        const res =await api.get('/products')
         setProducts(res.data.products);
       } catch (err) {
         console.log('fetchProducts error => ', err)
@@ -213,8 +214,7 @@ const Products= () => {
 
     try {
       if(editingProduct){
-        const res =await axios.put(
-          `http://localhost:5000/api/products/${editingProduct.id}`,
+        const res =await api.put(`/products/${editingProduct.id}`,
           productData,
           {headers : {Authorization: `Bearer ${token}`}}
         );
@@ -224,8 +224,7 @@ const Products= () => {
           )
         )
       } else {
-        const res = await axios.post(
-          'http://localhost:5000/api/products',
+        const res = await api.post('/products', 
           productData,
           {headers: { Authorization : `Bearer ${token}` }}
         );
@@ -244,8 +243,7 @@ const Products= () => {
     setError('')
 
     try {
-      await axios.delete(
-        `http://localhost:5000/api/products/${deletingProduct.id}`,
+      await api.delete(`/products/${deletingProduct.id}`, 
         {headers : {Authorization: `Bearer ${token}`}}
       );
       setProducts(products.filter((item) => item.id !== deletingProduct.id))

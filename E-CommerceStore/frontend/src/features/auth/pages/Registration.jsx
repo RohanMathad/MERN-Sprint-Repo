@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import axios from "axios"
 import styled from 'styled-components'
 import { AuthLayout } from "../../../components/layout/AuthLayout";
+import api from "../../../api/axiosInstance";
 
 const FormWrapper = styled.div`
   width:100%;
@@ -129,7 +130,7 @@ export const Register = () => {
         setLoading(true);
 
         try {
-            await axios.post('http://localhost:5000/api/auth/register', {
+            await api.post('/auth/register', {
                 name,
                 email: email,
                 password

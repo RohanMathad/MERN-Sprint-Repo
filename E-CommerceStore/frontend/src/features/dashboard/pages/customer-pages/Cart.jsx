@@ -3,6 +3,7 @@ import axios from 'axios'
 import styled from 'styled-components'
 import { useAuth } from '../../../../context/AuthContext'
 import { Modal } from '../../../../components/common/Modal'
+import api from '../../../../api/axiosInstance'
 
 const Header = styled.div`
   padding: 1.5rem 1.5rem 1rem 1.5rem;
@@ -180,7 +181,7 @@ const Cart = () => {
         }
       })
 
-      await axios.post('http://localhost:5000/api/orders',
+      await api.post('/orders',
         { items: orderItems },
         {headers: { Authorization: `Bearer ${token}`  }}
       )
