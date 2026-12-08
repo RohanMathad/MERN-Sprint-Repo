@@ -1,6 +1,6 @@
 import styled from "styled-components"
 
-const Overlay= styled.div`
+const Bg= styled.div`
   position:fixed;
   inset : 0;
   background: rgba(0, 0, 0, 0.5);
@@ -24,10 +24,10 @@ export const Modal= ({isOpen,onClose, children}) => {
   if(!isOpen) return null;
 
   return (
-    <Overlay onClick={onClose}>
+    <Bg onClick={onClose}>
       <Box onClick={(e)=> e.stopPropagation()}>
         {children}
       </Box>
-    </Overlay>
+    </Bg>
   )
 }

@@ -14,7 +14,7 @@ function App() {
       <AppThemeProvider>
         <BrowserRouter>
           <Routes>
-            {/* Public Routes */}
+            {/* Public Routes */} 
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 

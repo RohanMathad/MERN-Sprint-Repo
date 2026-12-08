@@ -86,7 +86,7 @@ const router= createBrowserRouter([
       },
       {
         path: 'bills',
-        element : (
+        element:(
           <ProtectedRoute
             element={Bills}
             guards={[GUARDS.hasGrantedAccess(['admin', "user"])]}

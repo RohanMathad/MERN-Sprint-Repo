@@ -185,7 +185,7 @@ const Sidebar = () => {
     const currentSidebarItems = role === 'admin' ? MENU_ITEMS.admin : MENU_ITEMS.user
 
     return (
-        <>
+        <div>
             <Wrapper $collapsed={isCollapsed}>
                 <div>
                     <Header $collapsed={isCollapsed}>
@@ -245,7 +245,7 @@ const Sidebar = () => {
                     </ModalActions>
                 </Modal>
             )}
-        </>
+        </div>
     )
 }
 

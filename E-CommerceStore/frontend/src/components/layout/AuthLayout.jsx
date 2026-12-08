@@ -7,7 +7,7 @@ const Layout= styled.div`
   min-height: 100vh
 `
 
-const BrandPanel =styled.div`
+const BrandSection =styled.div`
   flex: 3.25;
   background-color : ${({theme}) => theme.primary};
   color: ${({theme}) => theme.surface};
@@ -29,7 +29,7 @@ const AppSubtitle = styled.p`
   line-height: 1.6;
 `
 
-const FormPanel= styled.div`
+const FormSection= styled.div`
   flex:1.75;
   min-width: 380px;
   background-color: ${({theme}) => theme.surface};
@@ -44,16 +44,16 @@ const FormPanel= styled.div`
 export const AuthLayout = ({children}) => {
   return (
     <Layout>
-      <BrandPanel>
+      <BrandSection>
         <AppTitle>eKart</AppTitle>
         <AppSubtitle>
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi optio enim quod nesciunt officiis in nobis tempore soluta hic ipsa facere nulla laboriosam a similique, iusto voluptatum quia, animi accusantium.
         </AppSubtitle>
-      </BrandPanel>
+      </BrandSection>
 
-      <FormPanel>
+      <FormSection>
         {children}
-      </FormPanel>
+      </FormSection>
     </Layout>
   )
 }

@@ -183,12 +183,12 @@ export const Login = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
             >
-              {showPassword ? 'Hide' : 'Show'}
+              {showPassword ? 'Hide':'Show'  }
             </ShowBtn>
           </InputGroup>
 
           <SubmitBtn type="submit" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Signing in...':'Sign In'}
           </SubmitBtn>
         </Form>
 

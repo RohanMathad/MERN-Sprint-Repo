@@ -160,6 +160,8 @@ const Products= () => {
   const [price, setPrice] =useState('');
   const [stock,setStock] = useState('')
   const [imageUrl, setImageUrl] = useState("");
+  const [uploading, setUploading] = useState(false)
+
 
   const [deletingProduct,setDeletingProduct] = useState(null)
 
@@ -193,12 +195,35 @@ const Products= () => {
   const openEditModal = (product) => {
     setEditingProduct(product);
     setName(product.name)
-    setDescription(product.description || '');
+    setDescription(product.description ||'');
     setPrice(product.price)
     setStock(product.stock);
-    setImageUrl(product.imageUrl || "")
+    setImageUrl(product.imageUrl||"")
     setShowFormModal(true)
   }
+
+  const handleUploadImg = async (e) =>{
+    const file = e.target.files[0]
+    if(!file) return
+    const formData = new FormData()
+    formData.append('image', file)
+
+    setUploading(true)
+    setError('')
+
+    try {
+    const res = await api.post('/upload', formData)
+    setImageUrl(res.data.imageUrl)
+  } catch (err) {
+    console.log('handleImageUpload error ===>',err)
+    setError('Image upload failed!')
+  }finally{
+    setUploading(false)
+  }
+}
+
+
+
 
   const handleSave= async (e) => {
     e.preventDefault();
@@ -255,11 +280,11 @@ const Products= () => {
   }
 
   const columns = [
-    { header : 'ID', key: 'id' },
-    { header: 'Name', key : 'name' },
-    { header : 'Price', key: 'priceText' },
-    { header: 'Stock', key : 'stock' },
-    { header : 'Actions', key: 'actions' }
+    { header : 'ID', key:'id' },
+    { header: 'Name',key : 'name' },
+    { header :'Price',key:'priceText' },
+    { header: 'Stock', key :'stock' },
+    { header :'Actions', key: 'actions' }
   ];
 
   const tableData =products.map((product) => ({
@@ -280,26 +305,28 @@ const Products= () => {
   }))
 
   return (
-    <>
+    <div>
       <Header>
+
         <h1>Products</h1>
+
         <AddBtn type="button" onClick={openAddModal}>+ Add Product</AddBtn>
       </Header>
 
       <ProductsSection>
+
         {error && <ErrorText>{error}</ErrorText>}
 
-        {loading ? (
-          <EmptyBox>Loading products...</EmptyBox>
-        ) : tableData.length === 0 ? (
-          <EmptyBox>No products yet. Click "+ Add Product" to create one.</EmptyBox>
-        ) : (
-          <Table columns={columns} data={tableData} />
-        )}
+        {loading ? (<EmptyBox>Loading products...</EmptyBox>) 
+          : tableData.length === 0 ? (<EmptyBox>No products yet. Click "+ Add Product" to create one.</EmptyBox>
+        ) : (<Table columns={columns} data={tableData} />)}
       </ProductsSection>
 
       <Modal isOpen={showFormModal} onClose={() => setShowFormModal(false)}>
+
         <ModalTitle>{editingProduct ? 'Edit Product' : 'Add Product'}</ModalTitle>
+
+
         <Form onSubmit={handleSave}>
           <InputGroup>
             <Label>Product Name</Label>
@@ -341,18 +368,22 @@ const Products= () => {
           </InputGroup>
 
           <InputGroup>
-            <Label>Image URL</Label>
+            <Label>Image File</Label>
             <Input
-              type="text"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
+              type="file"
+              accept="image/*"
+              onChange={handleUploadImg}
             />
+            {uploading && <small>Uploading the img,,to Azure</small>}
+            {!uploading && imageUrl && <small>img uploadeddone!!</small>}
           </InputGroup>
 
           <ModalActions>
             <CancelBtn type="button" onClick={() => setShowFormModal(false)}>
               Cancel
             </CancelBtn>
+
+
             <SaveBtn type="submit">
               {editingProduct ? 'Update' : 'Save'}
             </SaveBtn>
@@ -364,19 +395,23 @@ const Products= () => {
         isOpen={deletingProduct !== null}
         onClose={() => setDeletingProduct(null)}>
         <ModalTitle>Delete Product</ModalTitle>
+
+
         <ModalText>
           Are you sure you want to delete <strong>{deletingProduct?.name}</strong>?
         </ModalText>
+
         <ModalActions>
           <CancelBtn type="button" onClick={() => setDeletingProduct(null)}>
             Cancel
           </CancelBtn>
+
           <ConfirmDeleteBtn type="button" onClick={handleDelete}>
             Delete
           </ConfirmDeleteBtn>
         </ModalActions>
       </Modal>
-    </>
+    </div>
   )
 }
 

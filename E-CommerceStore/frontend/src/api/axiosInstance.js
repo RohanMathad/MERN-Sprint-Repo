@@ -1,7 +1,7 @@
 import axios from "axios"
 
 const api= axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://172.198.74.114:5000/api'
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 
 });
 
